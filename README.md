@@ -42,10 +42,10 @@ Le site présente les rencontres, l'annuaire des membres, les solutions d'entrep
 | 💡 Solutions d'entrepreneur | `/solutions-entrepreneur` | Historique des rencontres, comptes rendus, classés par tags |
 | 🗳️ Problématiques d'entrepreneur | `/problematiques-entrepreneur/` | Sujets proposés par catégorie, avec vote pour / contre |
 | 👥 Membres | `/membre` | Annuaire des entrepreneurs (activité, site web, photo) avec géolocalisation |
-| ✍️ Inscription à une rencontre | `/event/<id>/inscription` | Réservé aux utilisateurs connectés |
-| 👤 Mon compte | `/accounts/…` | Inscription, connexion, profil (gestion par django-userena) |
+| ✍️ Inscription à une rencontre | `/event/{id}/inscription` | Réservé aux utilisateurs connectés |
+| 👤 Mon compte | `/accounts/` | Inscription, connexion, profil (gestion par django-userena) |
 | ✉️ Contact | `/contact` | Formulaire envoyé par e-mail aux organisateurs |
-| ⚖️ Mentions légales | `/mention` | |
+| ⚖️ Mentions légales | `/mention` | Informations légales du site |
 | 🔧 Administration | `/admin/` | Gestion des rencontres, membres, sujets et votes |
 
 ## Stack technique
