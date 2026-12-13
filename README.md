@@ -1,6 +1,28 @@
+<div align="center">
+
+<img src="https://dojoentreprisesagiles.fr/static/img/logoDojoFonce.png" alt="Logo Dojo Entreprises Agiles" width="180">
+
 # Dojo Entreprises Agiles
 
-Code source du site [dojoentreprisesagiles.fr](https://dojoentreprisesagiles.fr/), développé avec Python 2.7, Django 1.9 et MySQL (GeoDjango).
+**Le site des rencontres entre entrepreneurs de Lozère : gratuites, ouvertes, basées sur le bon sens et le partage d'expérience.**
+
+[![Site en ligne](https://img.shields.io/badge/site-dojoentreprisesagiles.fr-2c3e50?style=for-the-badge)](https://dojoentreprisesagiles.fr/)
+
+![Python](https://img.shields.io/badge/Python-2.7-3776AB?logo=python&logoColor=white)
+![Django](https://img.shields.io/badge/Django-1.9.6-092E20?logo=django&logoColor=white)
+![MySQL](https://img.shields.io/badge/MySQL-GeoDjango-4479A1?logo=mysql&logoColor=white)
+![Bootstrap](https://img.shields.io/badge/Bootstrap-3.3-7952B3?logo=bootstrap&logoColor=white)
+![Licence](https://img.shields.io/badge/licence-MIT-green)
+
+[Le site](https://dojoentreprisesagiles.fr/) ·
+[Installation](#-installation) ·
+[Architecture](#-architecture) ·
+[Sécurité](#-sécurité--à-lire-avant-de-publier) ·
+[Déploiement](#-déploiement)
+
+</div>
+
+---
 
 ## À propos
 
@@ -11,6 +33,37 @@ Code source du site [dojoentreprisesagiles.fr](https://dojoentreprisesagiles.fr/
 - 🤝 Basé sur le bon sens et l'échange d'expériences
 
 Le site présente les rencontres, l'annuaire des membres, les solutions d'entrepreneur issues des ateliers, et permet de créer un compte, de s'inscrire à une rencontre et de voter pour les sujets à traiter.
+
+## Fonctionnalités
+
+| Page | Adresse | Description |
+|---|---|---|
+| 🏠 Accueil | `/` | Prochaine et dernière rencontre, membres mis en avant |
+| 💡 Solutions d'entrepreneur | `/solutions-entrepreneur` | Historique des rencontres, comptes rendus, classés par tags |
+| 🗳️ Problématiques d'entrepreneur | `/problematiques-entrepreneur/` | Sujets proposés par catégorie, avec vote pour / contre |
+| 👥 Membres | `/membre` | Annuaire des entrepreneurs (activité, site web, photo) avec géolocalisation |
+| ✍️ Inscription à une rencontre | `/event/<id>/inscription` | Réservé aux utilisateurs connectés |
+| 👤 Mon compte | `/accounts/…` | Inscription, connexion, profil (gestion par django-userena) |
+| ✉️ Contact | `/contact` | Formulaire envoyé par e-mail aux organisateurs |
+| ⚖️ Mentions légales | `/mention` | |
+| 🔧 Administration | `/admin/` | Gestion des rencontres, membres, sujets et votes |
+
+## Stack technique
+
+| Couche | Technologies |
+|---|---|
+| Langage / framework | Python **2.7**, Django **1.9.6** |
+| Base de données | MySQL avec **GeoDjango** (`django.contrib.gis`) |
+| Comptes | django-userena, django-guardian, easy-thumbnails |
+| Frise des rencontres | django-timelinejs |
+| Votes | django-voting |
+| Cartographie | django-leaflet, geopy (géocodage des adresses) |
+| Éditeur de contenu | django-ckeditor |
+| Front | Bootstrap 3, jQuery 3, Font Awesome 4 (installés avec Bower) |
+
+> ⚠️ Le projet date de 2016 et utilise des versions anciennes (Python 2, Django 1.9). Elles ne reçoivent plus de correctifs de sécurité. Voir la section [Pistes d'évolution](#-pistes-dévolution).
+
+
 
 ## Modèle de données
 
@@ -43,24 +96,6 @@ erDiagram
 - Timeline / TimelineEvent : les rencontres, affichées sur l'accueil et sur la page des solutions d'entrepreneur.
 - Inscription : lie un membre à une rencontre.
 - SujetCategorie / SujetVote : les sujets proposés, classés par catégorie, soumis au vote.
-
-## Démarrage rapide
-
-```bash
-git clone https://github.com/FormationCreationNumerique/Dojo-Entreprises-Agiles.git
-cd Dojo-Entreprises-Agiles/dojo_entreprises_agiles_env
-
-virtualenv -p python2.7 venv
-source venv/bin/activate
-pip install -r requirements.txt
-bower install
-
-python manage.py migrate
-python manage.py createsuperuser
-python manage.py runserver
-```
-
-Prérequis : Python 2.7, MySQL, GDAL/GEOS/PROJ (GeoDjango), Node.js et Bower. Adaptez ensuite `mon_site/settings.py` à votre base locale et mettez `DEBUG = True` pour le développement.
 
 ## Contact et communauté
 
