@@ -4,11 +4,11 @@ Code source du site [dojoentreprisesagiles.fr](https://dojoentreprisesagiles.fr/
 
 ## À propos
 
-À l'image des BarCamp et des Agile Tour, le **Dojo Entreprises Agiles** organise des rencontres autour de thématiques et d'ateliers pour progresser ensemble sur les pratiques business. Comme dans un dojo sportif, on se retrouve dans des lieux ouverts au public pour échanger et mesurer l'évolution de nos environnements professionnels.
+À l'image des BarCamp et des Agile Tour, le Dojo Entreprises Agiles organise des rencontres autour de thématiques et d'ateliers pour progresser ensemble sur les pratiques business. Comme dans un dojo sportif, on se retrouve dans des lieux ouverts au public pour échanger et mesurer l'évolution de nos environnements professionnels.
 
-- 📍 **Situé en Lozère** : rencontres à Mende et alentours
-- 🆓 **Gratuit**
-- 🤝 **Basé sur le bon sens et l'échange d'expériences**
+- 📍 Situé en Lozère : rencontres à Mende et alentours
+- 🆓 Gratuit
+- 🤝 Basé sur le bon sens et l'échange d'expériences
 
 Le site présente les rencontres, l'annuaire des membres, les solutions d'entrepreneur issues des ateliers, et permet de créer un compte, de s'inscrire à une rencontre et de voter pour les sujets à traiter.
 
@@ -39,10 +39,10 @@ erDiagram
     }
 ```
 
-- **MyProfile** : profil d'un membre (activité, adresse, site web). Les membres `vip` apparaissent sur la page d'accueil. La position GPS est calculée à partir de l'adresse.
-- **Timeline / TimelineEvent** : les rencontres, affichées sur l'accueil et sur la page des solutions d'entrepreneur.
-- **Inscription** : lie un membre à une rencontre.
-- **SujetCategorie / SujetVote** : les sujets proposés, classés par catégorie, soumis au vote.
+- MyProfile : profil d'un membre (activité, adresse, site web). Les membres `vip` apparaissent sur la page d'accueil. La position GPS est calculée à partir de l'adresse.
+- Timeline / TimelineEvent : les rencontres, affichées sur l'accueil et sur la page des solutions d'entrepreneur.
+- Inscription : lie un membre à une rencontre.
+- SujetCategorie / SujetVote : les sujets proposés, classés par catégorie, soumis au vote.
 
 ## Démarrage rapide
 
