@@ -1,0 +1,78 @@
+{% extends "base.html" %}
+{% load leaflet_tags %}
+
+{% block content %}
+
+<div class="container-fluid">
+	<div class="row wow fadeInUp">
+		<div class="col-md-12">
+			<section id="membre" class="visible-md-block visible-lg-block animated fadeInUp">
+			</section>
+			<h1 class="page-header">Membres</h1>
+		</div>
+	</div>
+
+
+	<div class="visible-md-block visible-lg-block row">
+		<div class="col-md-8 wow fadeInLeft">
+			{% leaflet_map "portrait" callback="window.map_init_basic" %}
+		</div>
+		<div class="col-md-4 wow fadeInRight">
+			<div class="panel-body" style="font-size: 16px;">
+				Veuillez prendre contact sur note 
+				<a target="blank" href="https://www.facebook.com/DojoEntreprisesAgiles/">page facebook</a>
+				ou envoyer un mail directement à <a href="frederic.mirman@gmail.com">Frédéric MIRMAN</a>
+				<br><br>Voici ci-dessous, la liste des membres.
+			</div>
+		</div>
+	</div>
+
+    <div class="row" style="margin-top:2em">
+    {% for profil in profiles %}
+        {% if forloop.counter0|divisibleby:3 %}</div><div class="row">{% endif %}
+
+		<div class="col-md-4 wow {% cycle 'fadeInLeft' 'fadeInUp' 'fadeInRight' %}">
+            <div class="panel panel-default">
+                <div class="panel-heading">{{profil.prenom|capfirst }} {{profil.nom|upper}}</div>
+                <div class="panel-body">
+                    <div class="row">
+                        <div class="col-md-4">
+                            <img src="{{profil.get_mugshot_url}}" style="height:60px; float:right" alt="" />
+                        </div>
+                        <div class="col-md-8">
+                            <ul>
+                                <li>
+									{% if profil.website %}
+                                    <a target="blank" href="{{profil.website}}">{{profil.nom_activite}}</a>
+									{% else %}
+										<b>{{profil.nom_activite|upper }}</b>
+									{% endif %}
+                                </li>
+                                <li>
+                                    {{profil.description}}
+
+                                </li>
+								{% if profil.website %}
+                                <!--li>
+                                    <a target="blank" href="{{profil.website}}">{{ profil.website|lower }}</a>
+                                </li-->
+								{% endif %}
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    {% endfor%}
+
+    </div>
+</div><!-- end container-fluid -->
+<script type="text/javascript">
+function map_init_basic (map, options) {
+    {% for profil in profiles %}
+    var marker1 = L.marker([{{profil.gps.y|stringformat:"f"}}, {{profil.gps.x|stringformat:"f"}}]).addTo(map);
+    marker1.bindPopup("<b>{{profil.prenom}} {{profil.nom}}</b><br>{{profil.nom_activite}}<br> {{profil.adresse_activite}}");
+    {% endfor%}
+}
+</script>
+{%endblock content%}

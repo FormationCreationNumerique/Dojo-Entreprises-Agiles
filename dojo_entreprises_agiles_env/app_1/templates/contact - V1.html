@@ -1,0 +1,75 @@
+{% extends "base.html" %}
+
+{% block title %}Contact{% endblock title %}
+
+{% block content %}
+
+
+<div class="container-fluid">
+	<div class="row wow fadeInUp">
+		<div class="col-md-12">
+			<section id="contact" class="visible-md-block visible-lg-block animated fadeInUp">
+			</section>
+			<h1 class="page-header">Rejoingez le collectif !</h1>
+		</div>
+	</div>
+	
+	<div class="row">
+		<div class="col-md-12 ">
+			<div class="panel-body">
+				Veuillez prendre contact sur note 
+				<a target="blank" href="https://www.facebook.com/DojoEntreprisesAgiles/">
+					<i id="social-fb" class="fa fa-facebook-square fa-3x social"></i>page facebook
+				</a>
+				ou envoyer un mail directement à <a href="frederic.mirman@gmail.com">Frédéric MIRMAN</a>
+			</div>
+	</div>
+	
+
+	<div class="row">
+		<div class="col-md-12 ">
+			<form action="/contact" method="POST">
+				{% csrf_token %}
+				<div class="panel panel-default wow fadeInUp">
+					<div class="panel-heading">
+						Veuillez remplir le formulaire ou prendre contact sur note 
+						<a target="blank" href="https://www.facebook.com/DojoEntreprisesAgiles/">
+							<i id="social-fb" class="fa fa-facebook-square fa-3x social"></i>page facebook
+						</a>
+					</div>
+					<div class="panel-body">
+					{% for field in form %}
+						<div class="row">
+						
+						
+						<!--div class="input-group col-md-offset-1 col-md-10">
+							<label class="input-group-addon control-label" id="{{field.label|safe}}">{{ field.label }}</label>
+							<input type="{{ field.type }}" class="form-control" placeholder="{{ field.label }}" aria-describedby="sizing-addon{{field.id}}">
+						</div-->
+						
+						
+							<div class="col-md-2 col-md-offset-1">
+								{{ field.label_tag }}
+
+							</div>
+							<div class="col-md-6">
+								{{ field }}
+							</div>
+						</div>
+						{{ field.errors }}
+						{% if field.help_text %}
+							<p class="help-text">
+								{{ field.help_text }}
+							</p>
+						{% endif %}
+					{% endfor %}
+					</div>
+					<div class="panel-footer">
+						<button class="btn btn-default" type="submit">Envoyer</button>
+					</div>
+				</div>
+			</form>
+		</div>
+	</div>
+</div><!-- end container-fluid -->
+	{% endblock content %}

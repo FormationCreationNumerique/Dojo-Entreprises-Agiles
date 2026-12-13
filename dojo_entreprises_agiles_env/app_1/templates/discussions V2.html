@@ -1,0 +1,165 @@
+{% extends "base.html" %}
+{% load timeline %}
+
+
+{% block content %}
+<div class="container-fluid">
+	<div class="row wow fadeInUp">
+		<div class="col-md-12">
+			<section id="solution" class="visible-md-block visible-lg-block animated fadeInUp">
+			</section>
+			<h1 class="page-header">Solutions d'entrepreneur</h1>
+		</div>
+	</div>
+	
+	<div class="row">
+		<div class="col-md-12 wow fadeInLeft">
+			<ul class="nav nav-pills">
+				<li ><a  data-toggle="pill" href="#eventTimeline"><i class="fa fa-calendar" aria-hidden="true"></i> Historique</a></li>
+				<li></li>
+				<li class="active"><a data-toggle="pill" href="#eventListe"><i class="fa fa-list-alt" aria-hidden="true"></i> Listing avec filtre</a></li>
+			</ul>
+		</div> 
+	</div> 
+	
+	<div class="tab-content">
+		<div id="eventTimeline" class="tab-pane"><!-- fade in  -->
+			<div class="visible-md-block visible-lg-block row">
+				<div class="col-md-12 wow fadeInUp">
+					{% timeline 1 %}
+				</div><!-- end col -->
+			</div><!-- end row -->
+		</div> <!-- end tab-pane eventTimeline -->
+		
+		
+		<div id="eventListe" class="tab-pane active">	
+
+			<div class="row"><!-- row des filtres -->
+				<ul class="nav nav-tabs naviFiltre">
+				  <li role="presentation" class="dropdown">
+					<a class="dropdown-toggle" data-toggle="dropdown" role="button" aria-haspopup="true" aria-expanded="false">
+					  <span class="label label-success">Filtre <span class="caret"></span></span>
+					  <span id="selectFiltre"></span>
+					</a>
+					<ul class="dropdown-menu">
+						<li role="presentation"><a onclick="nofilterSujet()"><b>TOUS</b></a></li>
+					{% for key, ids in tags.items  %}
+						<li role="presentation"><a list-tab="{{ids}}" onclick="filterSujet(this)">{{key}}</a></li>
+					{% endfor %}
+					</ul>
+				  </li>
+				</ul>
+			</div><!-- end row des filtres -->
+		
+		
+		
+			<div class="row"><!-- row des sujets -->
+			
+			{% for TLEvent in timelineList %}
+				{% if forloop.counter0|divisibleby:3 %}</div><div class="row">{% endif %}
+				<div class="col-md-4 wow {% cycle 'fadeInLeft' 'fadeInUp' 'fadeInRight' %}">
+
+					<div id="panel{{ TLEvent.id }}" data="allPanels" class="panel panel-default ">
+						<div class="panel-heading">
+							<div class="row">
+								<div class="col-md-8">
+									{{TLEvent.headline}} 
+								</div>
+								<div class="col-md-4">
+									<span class="label label-primary pull-right">{{TLEvent.start_date|date:"d F Y"}}</span>
+								</div>
+							</div>
+						</div>
+						<div class="panel-body">
+							<div class="row">
+								<div class="col-md-12 text-justify">
+									<ul>
+										<li><!-- TAG -->
+											{% for field in TLEvent.caption_as_list  %}
+												<span class="label label-info">{{ field|capfirst }}</span>
+											{% endfor%}
+										</li>
+									{% if TLEvent.asset_media|length != 0 %}
+										<li>
+											<iframe src="{{TLEvent.asset_media}}" frameborder="0" allowfullscreen width="100%"></iframe> 
+										</li>
+									{% endif %}
+										<li>
+											{% autoescape off %}{{TLEvent.text}}{% endautoescape %}
+										</li>
+									{% if TLEvent.asset_credit|length != 0 %}
+										<li>											
+											<div id="carousel{{ TLEvent.id }}" class="carousel slide" data-ride="carousel">
+											  <!-- Indicators -->
+											  <ol class="carousel-indicators">
+											{% for key, v in TLEvent.list_imgsrc  %}
+												{% ifequal forloop.counter0 0 %}
+												<li data-target="#carousel{{ TLEvent.id }}" data-slide-to="{{key}}" class="active"></li>
+												{% else %}
+												<li data-target="#carousel{{ TLEvent.id }}" data-slide-to="{{key}}"></li>
+												{% endifequal %}
+											{% endfor%}
+											  </ol>
+
+											  <!-- Wrapper for slides -->
+											  <div class="carousel-inner" style="height:200px">
+											{% for field in TLEvent.list_imgsrc  %}
+												{% ifequal forloop.counter0 0 %}<div class="item active">{% else %}<div class="item">{% endifequal %}
+												  <img src={{field}} width="100%" alt="{{TLEvent.headline}}" >
+												</div>
+											{% endfor%}
+											  </div>
+
+											  <!-- Left and right controls -->
+											  <a class="left carousel-control" href="#carousel{{ TLEvent.id }}" data-slide="prev">
+												<span class="glyphicon glyphicon-chevron-left"></span>
+												<span class="sr-only">Previous</span>
+											  </a>
+											  <a class="right carousel-control" href="#carousel{{ TLEvent.id }}" data-slide="next">
+												<span class="glyphicon glyphicon-chevron-right"></span>
+												<span class="sr-only">Next</span>
+											  </a>
+											</div>
+											
+											
+											
+										</li>
+									{% endif %}
+									</ul>
+								</div>
+							</div>
+						</div>
+					</div>
+				</div>
+				
+			{% endfor%}
+			</div><!-- end row des sujets-->
+			
+		</div> <!-- end tab-pane eventListe -->
+	</div>  <!-- end tab-content -->
+	
+</div>
+
+<script type="text/javascript">
+	$(document).ready( function() {
+		$('.naviFiltre').stickUp();
+	});
+
+	function nofilterSujet(link){
+		$('.panel[data="allPanels"]').show();
+		$('#selectFiltre').html("");
+	}
+	function filterSujet(link){
+		$('#selectFiltre').html($(link).html());
+		var array = $(link).attr("list-tab").replace('\t','').replace(' ', '');		// delete escape nothing
+		array = array.substring(1, array.length-1).split(",");			// delete []
+		// hidden all panel
+		$('.panel[data="allPanels"]').hide();
+		array.forEach(function(element) {
+			var id = parseInt(element.substring(0, element.length-1));	// delete escape
+			$('#panel'+id).show();
+		});
+	}
+
+</script>
+{% endblock content %}

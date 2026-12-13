@@ -1,0 +1,260 @@
+{% extends 'base.html'%}
+{% load voting_tags staticfiles%}
+{% load staticfiles %}
+
+{% block content %}
+
+
+
+<div class="container-fluid">
+
+	<div class="row wow fadeInUp">
+		<div class="col-md-12">
+			<section id="poll" class="visible-md-block visible-lg-block animated fadeInUp">
+			</section>
+			<h1 class="page-header">Pool de sujets, A voter !</h1>
+		</div>
+	</div>
+
+	<div class="row">
+		<div class="col-md-8 text-justify wow fadeInLeft">
+			<div class="panel-body" style="font-size: 16px;">
+				<br>Voici une liste de sujet dont certains entrepreneurs veulent échanger durant les rencontres.
+				<br>Après authentification, vous pouvez voter sur des sujets.
+				<br>Généralement, les sujets ayant eu le plus de vote seront discutés. 
+				<br>Pour ajouter des sujets, il faut venir au rencontre ^^ 
+			</div>
+		</div>
+		<div class="col-md-4 wow fadeInRight">
+			<div class="panel panel-primary">
+				<div class="panel-heading">
+					Legende pour voter :
+				</div>
+				<div class="panel-body" style="font-size: 16px;">
+					<ul>
+						<li>
+							<i class="fa fa-toggle-on" aria-hidden="true"></i> Je suis intéressé (+1)
+						</li>
+						<li>
+							<i class="fa fa-toggle-off" aria-hidden="true"></i> Je m'abstiens
+						</li>
+						<li>
+							<span class="badge" style="font-size: 12px;">
+								Nombre total de vote de tous les participants
+							</span>
+						</li>
+					</ul>
+				</div>
+			</div>
+		</div>
+	</div>
+	
+	
+	
+	<div class="visible-sm-block visible-xs-block row" >
+		<ul class="nav nav-pills nav-stacked">
+		{% for categorie in categories%}
+			{% if forloop.counter == 1 %}
+			<li class="active"><a data-toggle="pill" href="#categorie{{categorie.id}}">{{categorie.nom}}</a></li>
+			{% else %}
+			<li ><a  data-toggle="pill" href="#categorie{{categorie.id}}">{{categorie.nom}}</a></li>
+			{% endif %}
+		{% endfor %}
+		</ul>
+		
+		
+		{% for categorie in categories%}
+			<div class="tab-content">
+			{% if forloop.counter == 1 %}
+				<div id="categorie{{categorie.id}}" class="tab-pane fade in active">
+			{% else %}
+				<div id="categorie{{categorie.id}}" class="tab-pane fade">
+			{% endif %}
+			
+			{% for sujet in object_list%}
+			{% vote_by_user request.user on sujet as vote %}
+			{% if sujet.categorie == categorie%}
+				
+					<ul class="list-group">
+					  <li class="list-group-item">
+						<span class="badge">
+							{% score_for_object sujet as score %}
+							<span id="num_votes_mob{{sujet.id}}">{{ score.num_votes }}</span>
+						</span>
+						<div class="row">
+							<div class="col-md-10">
+								{{sujet.subject}}
+							</div>
+							<div class="col-md-2">
+							{% if request.user.is_authenticated %}
+								{% if vote.vote == 1%}
+									<a id="btnMobVoteOn{{sujet.id}}" onclick="vote('{{ sujet.id }}', 'up');" class="hidden" style="font-size: 25px;">
+										<i class="fa fa-toggle-off" aria-hidden="true"></i>
+									</a>
+									<a id="btnMobVoteOff{{sujet.id}}" onclick="vote('{{ sujet.id }}', 'clear');" style="font-size: 25px;">
+										<i class="fa fa-toggle-on" aria-hidden="true"></i>
+									</a>
+								{% else %}
+									<a id="btnMobVoteOn{{sujet.id}}" onclick="vote('{{ sujet.id }}', 'up');" style="font-size: 25px;">
+										<i class="fa fa-toggle-off" aria-hidden="true"></i>
+									</a>
+									<a  id="btnMobVoteOff{{sujet.id}}" onclick="vote('{{ sujet.id }}', 'clear');" class="hidden" style="font-size: 25px;">
+										<i class="fa fa-toggle-on" aria-hidden="true"></i>
+									</a>
+								{% endif %}
+							{% endif %}
+							</div>
+						</div>
+					  </li>
+					</ul>
+			{% endif %}
+			{% endfor %}
+				</div>
+			</div>
+		{% endfor %}
+		
+	</div>
+
+	<div class="visible-md-block visible-lg-block row" >
+		{% for categorie in categories%}
+		<div class="col-md-4">
+			<h2 id="h2_cat_sujet" class="text-center wow {% cycle 'fadeInLeft' 'fadeInUp' 'fadeInRight' as currentFade %} naviPoll">{{categorie.nom}}</h2>
+			<ul>
+				{% for sujet in object_list%}
+				{% vote_by_user request.user on sujet as vote %}
+				{% if sujet.categorie == categorie%}
+				
+				
+				<ul class="list-group wow {{ currentFade }}">
+				  <li class="list-group-item">
+					<span class="badge">
+						{% score_for_object sujet as score %}
+						<span id="num_votes{{sujet.id}}">{{ score.num_votes }}</span>
+					</span>
+					<div class="row">
+						<div class="col-md-10">
+							{{sujet.subject}}
+						</div>
+						<div class="col-md-2">
+						{% if request.user.is_authenticated %}
+							{% if vote.vote == 1%}
+								<a id="btnVoteOn{{sujet.id}}" onclick="vote('{{ sujet.id }}', 'up');" class="hidden" style="font-size: 25px;">
+									<i class="fa fa-toggle-off" aria-hidden="true"></i>
+								</a>
+								<a id="btnVoteOff{{sujet.id}}" onclick="vote('{{ sujet.id }}', 'clear');" style="font-size: 25px;">
+									<i class="fa fa-toggle-on" aria-hidden="true"></i>
+								</a>
+							{% else %}
+								<a id="btnVoteOn{{sujet.id}}" onclick="vote('{{ sujet.id }}', 'up');" style="font-size: 25px;">
+									<i class="fa fa-toggle-off" aria-hidden="true"></i>
+								</a>
+								<a  id="btnVoteOff{{sujet.id}}" onclick="vote('{{ sujet.id }}', 'clear');" class="hidden" style="font-size: 25px;">
+									<i class="fa fa-toggle-on" aria-hidden="true"></i>
+								</a>
+							{% endif %}
+						{% endif %}
+						</div>
+					</div>
+				  </li>
+				</ul>
+				
+				
+				<!--li>
+					<p>{{sujet.subject}}</p>
+				</li>
+				<li class="li_event_list">
+					{% if request.user.is_authenticated %}
+					{% if vote.vote == 1%}
+					<i class="fa fa-hand-o-up" aria-hidden="true"></i>+1</span>
+					{% else %}
+					<a href="#" onclick="vote('{{ sujet.id }}', 'up');"><i class="fa fa-hand-o-up" aria-hidden="true"></i>+1</a>
+					{% endif %}
+
+					{% if vote.vote == -1%}
+					<i class="fa fa-hand-o-down" aria-hidden="true"></i>-1</span>
+					{% else %}
+					<a href="#" onclick="vote('{{ sujet.id }}', 'down');"><i class="fa fa-hand-o-down" aria-hidden="true"></i>-1</a>
+					{% endif %}
+					{% endif %}
+					<a href="#" onclick="vote('{{ sujet.id }}', 'clear');"><i class="fa fa-hand-o-left" aria-hidden="true"></i>0</a>
+					<div class="span_event_list">
+						{% score_for_object sujet as score %}
+						<span id="score{{sujet.id}}">{{ score.score }}</span>/<span id="num_votes{{sujet.id}}">{{ score.num_votes }}</span>
+					</div>
+					<hr>
+				</li-->
+				{% endif %}
+				{% endfor %}
+			</ul>
+		</div>
+		{% endfor %}
+	</div>
+
+</div><!-- end container-fluid -->
+<script>
+$(document).ready( function() {
+    $('.naviPoll').stickUp();
+	$('a[data-toggle="pill"').click(function() {
+		$('#categorie1').removeClass('active');
+		$('#categorie2').removeClass('active');
+		$('#categorie3').removeClass('active');
+	});
+});
+
+function getCookie(name) {
+    var cookieValue = null;
+    if (document.cookie && document.cookie != '') {
+        var cookies = document.cookie.split(';');
+        for (var i = 0; i < cookies.length; i++) {
+            var cookie = jQuery.trim(cookies[i]);
+            // Does this cookie string begin with the name we want?
+            if (cookie.substring(0, name.length + 1) == (name + '=')) {
+                cookieValue = decodeURIComponent(cookie.substring(name.length + 1));
+                break;
+            }
+        }
+    }
+    return cookieValue;
+}
+function vote(id, direction) {
+	// hidden toogle button
+	if (direction == 'up'){
+		$('#btnVoteOn'+id).addClass('hidden');
+		$('#btnMobVoteOn'+id).addClass('hidden');
+	}
+	else{
+		$('#btnVoteOff'+id).addClass('hidden');
+		$('#btnMobVoteOff'+id).addClass('hidden');
+	}
+
+    $.ajax({
+        type: "POST",
+        url: "/problematiques-entrepreneur/vote/"+id+"/"+direction+'vote/',
+        headers : {
+            "HTTP_X_REQUESTED":'XMLHttpRequest',
+            "X-CSRFToken" : getCookie('csrftoken'),
+        },
+        success: function(data) {
+            console.log(data);
+            if (data.success == true) {
+                //$('#score'+id).text(data.score.score);
+                $('#num_votes'+id).text(data.score.num_votes);
+                $('#num_votes_mob'+id).text(data.score.num_votes);
+				// display new toogle button
+				if (direction == 'up'){
+					$('#btnVoteOff'+id).removeClass('hidden');
+					$('#btnMobVoteOff'+id).removeClass('hidden');
+				}
+				else{
+					$('#btnVoteOn'+id).removeClass('hidden');
+					$('#btnMobVoteOn'+id).removeClass('hidden');
+				}
+            } else {
+                alert('ERROR: ' + data.error_message);
+            }
+        },
+        dataType: "json"
+    });
+}
+</script>
+{% endblock content %}

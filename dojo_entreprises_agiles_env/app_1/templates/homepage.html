@@ -1,0 +1,166 @@
+{% extends "base.html" %}
+{% load timeline %}
+
+{% block title %}{% endblock title %}
+
+{% block content %}
+
+<div class="container-fluid">
+	<div class="row top30">
+		<div class="col-md-4 text-justify wow fadeInLeft">
+			A l'image des BarCamp, Agile Tour... cet espace a pour but d'organiser des moments de rencontre sur des thématiques / ateliers, permettant de nous améliorer sur des pratiques business, tout simplement basé sur notre expérience.
+			<h4><i class="fa fa-hand-spock-o" aria-hidden="true"></i> Notre particularité ?</h4>
+			<ul>
+				<li><i class="fa fa-chevron-circle-right " aria-hidden="true"></i>  Situé en Lozère</li>
+				<li><i class="fa fa-chevron-circle-right " aria-hidden="true"></i>  Gratuite</li>
+				<li><i class="fa fa-chevron-circle-right " aria-hidden="true"></i>  Basé sur le bon sens et l'échange des expériences</li>
+			</ul>
+			A l'image d'un entraînement sportif (dojo), nous nous rencontrons dans des lieux ouverts au public, pour faciliter les échanges et surtout perçevoir les évolutions de nos environnements professionels.
+			<br>
+			<br>
+			<br>
+		</div>
+		<div class="col-md-4  wow fadeInUp">
+			<div class="panel panel-primary">
+				<div class="panel-heading">
+					<i class="fa fa-calendar-plus-o" aria-hidden="true"></i> Prochaine rencontre / Dojo
+				</div>
+				<div class="panel-body">
+					<div>
+						{{timeline_event_next.text|safe|slice:":400"}} [...]
+					</div>
+					<div class="top5 pull-right">
+						<a href="{% url 'discussions'%}#{{timeline_event_next.id|safe}}" class="btn btn-default" onclick="loader()">
+							<span class="fa fa-eye" aria-hidden="true"></span> Voir la suite
+						</a>
+						<!-- Trigger the modal with a button -->
+						{% if request.user.is_authenticated %}
+						<a href="{% url 'event' timeline_event_next.id %}" class="btn btn-default">
+							<span class="fa fa-sign-in" aria-hidden="true"></span>  S'inscrire
+						</a>
+						{% else %}
+						<a class="btn btn-default" data-toggle="modal" data-target="#myModal">
+							<span class="fa fa-sign-in" aria-hidden="true"></span>  S'inscrire
+						</a>
+						{% endif %}
+						
+						<!-- Modal -->
+						<div id="myModal" class="modal fade" role="dialog">
+						  <div class="modal-dialog">
+
+							<!-- Modal content-->
+							<div class="modal-content">
+							  <div class="modal-header">
+								<button type="button" class="close" data-dismiss="modal">&times;</button>
+								<h4 class="modal-title">Information</h4>
+							  </div>
+							  <div class="modal-body">
+								Veuillez créer un compte (en haut à droite) pour pouvoir vous inscrire.
+							  </div>
+							  <div class="modal-footer">
+								<button type="button" class="btn btn-default" data-dismiss="modal">Close</button>
+							  </div>
+							</div>
+
+						  </div>
+						</div>
+						
+						
+						
+					</div>
+				</div>
+			</div>
+		</div>
+		<div class="col-md-4  wow fadeInRight">
+			<div class="panel panel-success">
+				<div class="panel-heading">
+					<i class="fa fa-calendar-check-o" aria-hidden="true"></i> Dernière rencontre / Dojo
+				</div>
+				<div class="panel-body">
+					<div>
+						{{timeline_event_last.text|safe|slice:":400"}} [...]
+					</div>
+					<div class="top5 pull-right">
+						<a href="{% url 'discussions'%}#{{timeline_event_last.id|safe}}" class="btn btn-default" onclick="loader()">
+							<span class="fa fa-eye" aria-hidden="true"></span> Voir la suite + Vidéo + Photos
+						</a>
+					</div>
+				</div>
+			</div>
+		</div>
+
+	</div>
+	<div class="row top30">
+		<div class="top30"></div>
+	</div>
+	
+	<div class="row">
+		<div class="col-md-12">
+			<section id="home" class="visible-md-block visible-lg-block">
+			</section>
+			<h1 class="page-header wow fadeInUp">Membres</h1>
+		</div>
+	</div>
+	
+	
+	<div class="row">
+	{% for profil in profiles %}
+		{% if forloop.counter0|divisibleby:3 %}</div><div class="row">{% endif %}
+		<div class="col-md-4 wow {% cycle 'fadeInLeft' 'fadeInUp' 'fadeInRight' %}">
+			<div class="panel panel-default ">
+				<div class="panel-heading">{{profil.prenom|capfirst }} {{profil.nom|upper}}</div>
+				<div class="panel-body">
+					<div class="row">
+						<div class="col-md-3">
+							<img src="{{profil.get_mugshot_url}}" style="height:60px" alt="" />
+						</div>
+						<div class="col-md-9">
+							<ul>
+								<li>
+									<a target="blank" href="{{profil.website}}">{{profil.nom_activite}}</a>
+								</li>
+								<li>
+									{{profil.description}}
+								</li>
+                                <li>
+                                    <a target="blank" href="{{profil.website}}">{{ profil.website }}</a>
+                                </li>
+							</ul>
+						</div>
+					</div>
+				</div>
+			</div>
+		</div>
+	{% endfor%}
+	
+	</div><!-- end row -->
+	
+	
+	<div class="row">
+		<div class="col-md-offset-5 col-md-3">
+			<a href="{% url 'membre' %}" class="btn btn-default" onclick="loader()">
+				<span class="fa fa-eye" aria-hidden="true"></span> Voir Tous les membres
+			</a>
+		</div>
+	</div>
+	<div class="row top30">
+		<div class="top30"></div>
+	</div>
+	
+	
+	<div class="row">
+		<div class="col-md-12">
+			<section id="solution" class="visible-md-block visible-lg-block">
+			</section>
+			<h1 class="page-header wow fadeInUp">Historique des rencontres</h1>
+		</div>
+	</div>
+	
+	<div class="row">
+		<div class="col-md-12 wow fadeInUp">
+			{% timeline 1 %}
+		</div><!-- end col -->
+	</div><!-- end row -->
+	
+</div><!-- end container-fluid -->
+{% endblock %}
