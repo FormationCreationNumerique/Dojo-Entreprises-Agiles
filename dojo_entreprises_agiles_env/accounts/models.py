@@ -50,7 +50,7 @@ class MyProfileForm(ModelForm):
 @receiver(pre_save, sender=MyProfile)
 def address_geocoding(sender,instance,**kwargs):
     try:
-        geolocator = GoogleV3(api_key='AIzaSyD5xRfZ-oRSqtsfOo9Cpj-eRHT5V8BbfqA', domain='maps.googleapis.com', scheme='https', client_id=None, secret_key=None, timeout=1, proxies=None)
+        geolocator = GoogleV3(api_key='.......', domain='maps.googleapis.com', scheme='https', client_id=None, secret_key=None, timeout=1, proxies=None)
         location = geolocator.geocode("%s " % (instance.adresse_activite))
         # print(location.raw)
         instance.gps = fromstr('POINT(%s %s)' % (location.longitude, location.latitude))
